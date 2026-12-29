@@ -101,4 +101,4 @@ export function toSticker(raw: string[] | undefined, id: string, n: number, used
   return { id, archetype, expression, caption: caption.slice(0, 48), accentColor: ACCENTS[n % ACCENTS.length], tilt: [-6, 5, -3, 7, -5, 4][n % 6] };
 }
 
-export const STICKER_RULES = `Mascots: ${ARCHETYPES.join(", ")}. Expressions: ${EXPRESSIONS.join(", ")}. Captions are 2 to 5 punchy words.`;
+export const STICKER_RULES = `Mascots: ${ARCHETYPES.join(", ")}. Expressions: ${EXPRESSIONS.join(", ")}. Vary the mascots and the expressions, and match them to the moment. Captions are 2 to 5 punchy words.`;

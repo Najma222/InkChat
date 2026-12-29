@@ -83,8 +83,20 @@ function toSession(raw: string, genreMode: GenreMode): InkChatSession {
       avatar: ARCHETYPES.includes(avatar as StickerArchetype) ? (avatar as StickerArchetype) : ARCHETYPES[(i * 5 + 1) % ARCHETYPES.length],
       speaker: voice?.toLowerCase() === "female" ? FEMALE[f++ % 4] : MALE[m++ % 4],
     }));
+  // The reader has a fixed id, but the model sometimes uses "you" or a name of its own.
+  if (!characters.some((c) => c.id === READER_ID)) {
+    const reader = characters.find((c) => c.id === "you" || c.name.toLowerCase() === "you") ?? characters.find((c) => /reader|student|exam/i.test(c.role));
+    if (reader) reader.id = READER_ID;
+  }
   // The model sometimes signs a message with the name instead of the id.
-  const ids = new Map(characters.flatMap((c) => [[c.name.toLowerCase(), c.id], [c.id, c.id]]));
+  const ids = new Map([
+    ["you", READER_ID],
+    ...characters.flatMap((c, i): [string, string][] => [
+      [script.cast.filter((x) => x.length >= 3)[i][0].toLowerCase(), c.id],
+      [c.name.toLowerCase(), c.id],
+      [c.id, c.id],
+    ]),
+  ]);
 
   let n = 0;
   const used = new Set<string>();
@@ -108,8 +120,8 @@ function toSession(raw: string, genreMode: GenreMode): InkChatSession {
       return { question, options, correctIndex: options.indexOf(answer) };
     });
 
-  if (characters.length < 3 || !ids.has(READER_ID) || messages.length < 8 || n < 4 || quiz.length < 3 || !script.takeaways.length) {
-    throw new Error(`Incomplete script: ${characters.length} cast, ${messages.length} messages, ${n} stickers, ${quiz.length} quiz`);
+  if (characters.length < 3 || !characters.some((c) => c.id === READER_ID) || messages.length < 8 || n < 4 || quiz.length < 3 || !script.takeaways.length) {
+    throw new Error(`Incomplete script: ${characters.length} cast, ${messages.length} messages, ${n} stickers, ${quiz.length} quiz, ${script.takeaways.length} takeaways`);
   }
   return { title: script.title || "Untitled group chat", genreMode, characters, messages, takeaways: script.takeaways.slice(0, 3), quiz };
 }

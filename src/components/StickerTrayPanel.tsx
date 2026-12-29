@@ -160,7 +160,7 @@ export function StickerTrayPanel({ session, stickers, onError }: {
         ) : (
           <div className="text-center">
             <div className="grid grid-cols-3 gap-2">
-              {ARCHETYPES.map((a, i) => <DoodleFace key={a} archetype={a} expression={EXPRESSIONS[i % 5]} color={ACCENTS[i % 4]} className="w-full" />)}
+              {ARCHETYPES.map((a, i) => <DoodleFace key={a} archetype={a} expression={EXPRESSIONS[i % EXPRESSIONS.length]} color={ACCENTS[i % 4]} className="w-full" />)}
             </div>
             <p className="mt-4 text-sm text-zinc-700">The big moments in your chat land here as stickers you can save.</p>
           </div>

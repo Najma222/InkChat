@@ -11,7 +11,7 @@ Dense chapters are easy to put down. Group chats are not. InkChat takes a story,
 - **Ask the group:** still confused? Ask, and the characters answer from your source.
 - **Four languages:** English, Hindi, Kannada and Tamil for messages, stickers, takeaways and the quiz.
 - **Read aloud:** each character has their own voice. Play one message or the whole chat.
-- **Doodle stickers:** 12 original mascots with 5 expressions, drawn in SVG code. Save one as PNG, take the pack as a ZIP, or make your own.
+- **Doodle stickers:** 18 original mascots with 8 expressions, drawn in SVG code. Save one as PNG, take the pack as a ZIP, or make your own.
 - **Quiz:** three takeaways and three questions to check it stuck.
 
 ## Sarvam products used

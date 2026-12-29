@@ -15,10 +15,16 @@ export const ARCHETYPES = [
   "auto-rickshaw",
   "plot-ghost",
   "bright-bulb",
+  "owl-scholar",
+  "samosa-snack",
+  "rocket-idea",
+  "alarm-clock",
+  "heart-reader",
+  "pencil-pal",
 ] as const;
 export type StickerArchetype = (typeof ARCHETYPES)[number];
 
-export const EXPRESSIONS = ["shocked", "smug", "panicked", "genius", "dramatic"] as const;
+export const EXPRESSIONS = ["shocked", "smug", "panicked", "genius", "dramatic", "laughing", "sleepy", "lovestruck"] as const;
 export type StickerExpression = (typeof EXPRESSIONS)[number];
 
 export const ACCENTS = ["#FFE066", "#FF6B6B", "#4ECDC4", "#A78BFA"] as const;

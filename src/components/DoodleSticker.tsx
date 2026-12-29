@@ -61,6 +61,27 @@ const FACES: Record<StickerExpression, ReactNode> = {
       <path d="M-7 26 q0 -15 7 -15 t7 15z" fill={INK} />
     </>
   ),
+  laughing: (
+    <>
+      <path d="M-24 -10 l13 7 l-13 7 M24 -10 l-13 7 l13 7" fill="none" />
+      <path d="M-15 10 h30 q-1 18 -15 18 t-15 -18z" fill={INK} />
+      <path d="M-7 24 q7 -6 14 0" fill="none" stroke="#FF6B6B" />
+      <path d="M-31 2 q-8 9 -1 12 q7 -2 1 -12z" fill="#7DD3FC" strokeWidth="2.5" />
+    </>
+  ),
+  sleepy: (
+    <>
+      <path d="M-24 -3 q8 7 16 0 M8 -3 q8 7 16 0" fill="none" />
+      <ellipse cx="0" cy="16" rx="5" ry="6" fill={INK} />
+      <path d="M22 -32 h9 l-9 10 h9 M37 -46 h7 l-7 8 h7" fill="none" strokeWidth="2.8" />
+    </>
+  ),
+  lovestruck: (
+    <>
+      <path d="M-15 7 C-31 -5 -25 -18 -15 -10 C-5 -18 1 -5 -15 7z M15 7 C31 -5 25 -18 15 -10 C5 -18 -1 -5 15 7z" fill="#FF6B6B" strokeWidth="2.8" stroke={INK} />
+      <path d="M-11 15 q11 13 22 0" fill="none" />
+    </>
+  ),
 };
 
 /* ---------- Bodies: 200 x 200, [art, faceX, faceY, faceScale] ---------- */
@@ -234,6 +255,85 @@ const BODIES: Record<StickerArchetype, Body> = {
       </>
     ),
     100, 82, 1.1,
+  ],
+  "owl-scholar": [
+    (c) => (
+      <>
+        <path d="M82 178 v10 M118 178 v10 M74 189 h16 M110 189 h16" fill="none" />
+        <path d="M46 66 q-4 -20 4 -28 q14 6 24 12 q26 -8 52 0 q10 -6 24 -12 q8 8 4 28 q10 34 4 68 q-8 46 -58 46 t-58 -46 q-6 -34 4 -68z" fill={c} />
+        <path d="M46 104 q-24 18 -10 52 q14 -4 16 -20 M154 104 q24 18 10 52 q-14 -4 -16 -20" fill={c} />
+        <path d="M78 140 q8 8 15 0 q7 8 14 0 q7 8 15 0 M85 156 q7 8 15 0 q8 8 15 0" fill="none" />
+        <path d="M100 12 L156 32 L100 50 L44 32z" fill="#3F3F46" />
+        <path d="M100 31 L150 38 v22" fill="none" stroke="#FFE066" />
+        <circle cx="150" cy="64" r="5" fill="#FFE066" />
+      </>
+    ),
+    100, 92, 1.1,
+  ],
+  "samosa-snack": [
+    (c) => (
+      <>
+        {legs(158)}
+        <path d="M44 118 q-18 -2 -22 -22 M156 118 q18 -2 22 -22" fill="none" />
+        <path d="M92 24 q8 -10 16 0 L170 144 q6 16 -10 18 q-60 8 -120 0 q-16 -2 -10 -18z" fill={c} />
+        <path d="M36 146 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" />
+        <path d="M94 44 l-8 14 M108 50 l5 10" fill="none" />
+      </>
+    ),
+    100, 106, 1,
+  ],
+  "rocket-idea": [
+    (c) => (
+      <>
+        <path d="M82 152 q-10 22 6 36 q4 -10 12 -4 q8 -6 12 4 q16 -14 6 -36z" fill="#FFE066" />
+        <path d="M66 104 q-28 14 -26 50 q14 -10 32 -10z M134 104 q28 14 26 50 q-14 -10 -32 -10z" fill="#fff" />
+        <path d="M100 10 C132 34 144 72 138 112 Q136 136 126 152 H74 Q64 136 62 112 C56 72 68 34 100 10z" fill={c} />
+        <path d="M75 42 q25 10 50 0" fill="none" />
+        <path d="M24 60 h12 M30 54 v12 M168 40 h12 M174 34 v12" fill="none" />
+      </>
+    ),
+    100, 90, 1,
+  ],
+  "alarm-clock": [
+    (c) => (
+      <>
+        <path d="M66 156 l-14 26 M134 156 l14 26" fill="none" />
+        <path d="M40 62 q-16 -30 14 -38 q18 -4 24 12z M160 62 q16 -30 -14 -38 q-18 -4 -24 12z" fill="#fff" />
+        <path d="M100 34 v-14 M90 18 h20" fill="none" />
+        <circle cx="100" cy="102" r="66" fill={c} />
+        <circle cx="100" cy="102" r="52" fill="#fff" />
+        <path d="M100 54 v7 M100 143 v7 M52 102 h5 M143 102 h5" fill="none" />
+        <path d="M20 84 l-10 -6 M18 104 h-12 M180 84 l10 -6 M182 104 h12" fill="none" />
+      </>
+    ),
+    100, 102, 1.05,
+  ],
+  "heart-reader": [
+    (c) => (
+      <>
+        {legs(146)}
+        <path d="M100 160 C30 116 28 74 40 54 C56 30 88 34 100 58 C112 34 144 30 160 54 C172 74 170 116 100 160z" fill={c} />
+        <path d="M52 66 q4 -12 16 -13" fill="none" stroke="#fff" />
+        <path d="M100 138 L62 126 V158 L100 170 L138 158 V126z" fill="#fff" />
+        <path d="M100 138 v32 M72 138 l18 6 M128 138 l-18 6" fill="none" />
+        <path d="M40 104 q-14 24 20 38 M160 104 q14 24 -20 38" fill="none" />
+      </>
+    ),
+    100, 90, 0.98,
+  ],
+  "pencil-pal": [
+    (c) => (
+      <>
+        <path d="M66 96 q-22 2 -30 -18 M134 96 q22 2 30 -18" fill="none" />
+        <path d="M66 46 h68 v88 l-34 54 l-34 -54z" fill={c} />
+        <path d="M66 134 q8 -9 17 0 q8 9 17 0 q9 -9 17 0 q9 9 17 0 L100 188z" fill="#FCE3C5" />
+        <path d="M91 173 h18 l-9 15z" fill={INK} />
+        <path d="M66 32 h68 v16 h-68z" fill="#E4E4E7" />
+        <path d="M68 32 q-2 -20 14 -20 h36 q16 0 14 20z" fill="#FF6B6B" />
+        <path d="M150 168 q10 -10 18 0 t18 -2" fill="none" />
+      </>
+    ),
+    100, 88, 0.98,
   ],
 };
 
